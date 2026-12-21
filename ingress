@@ -1,6 +1,6 @@
 To install ingress, firstly we have to install nginx ingress controller:
 command: 
-kubectl create -f https://raw.githubusercontent.com/kubernetes/ingress- nginx/controller-v1.2.1/deploy/static/provi der/cloud/deploy.yaml
+kubectl apply -f https://raw.githubusercontent.com/kubernetes/ingress-nginx/controller-v1.2.1/deploy/static/provider/cloud/deploy.yaml
 
 
 To implement practically use clone this repo:
