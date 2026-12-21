@@ -1,0 +1,30 @@
+install kops:
+============
+curl -Lo kops https://github.com/kubernetes/kops/releases/download/$(curl -s https://api.github.com/repos/kubernetes/kops/releases/latest | grep tag_name | cut -d '"' -f 4)/kops-linux-amd64
+chmod +x kops
+sudo mv kops /usr/local/bin/kops
+kops version
+
+install kubectl CLI:
+==================
+curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
+chmod +x kubectl
+mv kubectl /usr/local/bin
+kubectl version
+
+INTEGRATE S3 bucket to cluster:
+==============================
+to store the cluster information in the cloud, we use s3 bucket to store
+export KOPS_STATE_STORE=s3://kops-storage-777
+
+create cluster:
+==============
+kops create cluster --name mustafa.k8s.local --zones ap-south-1a,ap-south-1b --master-count 1 --master-size m7i-flex.large --master-volume-size 30 --node-count 2 --node-size c7i-flex.large --node-volume-size 20 --image=ami-0c7632fb77f35db43
+kops update cluster --name mustafa.k8s.local --yes --admin
+NOTE: change the AMI ID, where you waht to create cluster, go to that region and select Ubuntu AMI copy the id
+cluster name must be eds with .k8s.local
+list clusters with: kops get cluster
+edit this cluster with: kops edit cluster mustafa.k8s.local
+edit your node instance group: kops edit ig --name=mustafa.k8s.local nodes-ap-south-1a
+edit your control-plane instance group: kops edit ig --name=mustafa.k8s.local control-plane-ap-south-1a
+delete the entire cluster: kops delete cluster --name mustafa.k8s.local --yes
